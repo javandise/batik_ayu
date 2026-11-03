@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#785a1a", "error": "#ba1a1a", "on-surface-variant": "#51443d", "on-primary": "#ffffff", "surface-variant": "#e5e2dd", "surface": "#fcf9f4", "on-secondary-fixed": "#261900", "secondary-fixed": "#ffdea5", "secondary": "#775a19", "tertiary-container": "#414c60", "primary-fixed": "#ffdbc7", "on-tertiary": "#ffffff", "surface-container": "#f0ede9", "surface-tint": "#805437", "secondary-container": "#fed488", "on-background": "#1c1c19", "on-tertiary-container": "#b1bcd4", "on-primary-fixed": "#311300", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#bcc7de", "surface-dim": "#dcdad5", "on-tertiary-fixed-variant": "#3c475a", "on-tertiary-fixed": "#111c2d", "on-primary-container": "#e9b08c", "on-surface": "#1c1c19", "on-error": "#ffffff", "secondary-fixed-dim": "#e9c176", "error-container": "#ffdad6", "tertiary-fixed": "#d8e3fb", "surface-container-low": "#f6f3ee", "inverse-on-surface": "#f3f0eb", "surface-bright": "#fcf9f4", "tertiary": "#2a3548", "surface-container-high": "#ebe8e3", "surface-container-highest": "#e5e2dd", "outline-variant": "#d5c3b9", "background": "#fcf9f4", "inverse-primary": "#f4ba96", "primary-container": "#6b4226", "inverse-surface": "#31302d", "on-primary-fixed-variant": "#653d22", "primary-fixed-dim": "#f4ba96", "outline": "#83746c", "on-error-container": "#93000a", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#5d4201", "primary": "#502c12" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-xs": "0.25rem", "gutter": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "space-2xl": "4rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "margin": "3rem" }, fontFamily: { "headline-sm": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Playfair Display"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], "headline-display-mobile": ["Playfair Display"], "headline-display": ["Playfair Display"], "title-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "title-lg": ["Plus Jakarta Sans"], "label-badge": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"] }, fontSize: { "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "0em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-display-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "0em", "fontWeight": "600" }], "headline-display": ["56px", { "lineHeight": "68px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "title-lg": ["18px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(74,46,24,0.06)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Menu Utama" class="w-11 h-11 flex items-center justify-center text-primary hover:text-primary-container transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-wide">Ayu Singhasari</span><span class="font-label-badge text-label-badge uppercase tracking-[0.14em] text-secondary -mt-1">Keraton Batik Atelier</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Pencarian Batik" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Wishlist" class="relative w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="absolute top-2 right-2 min-w-[14px] h-[14px] px-1 bg-secondary text-surface-container-lowest font-label-badge text-[9px] rounded-full flex items-center justify-center leading-none">3</span></button><button aria-label="Keranjang Belanja" class="relative w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-2 right-2 min-w-[14px] h-[14px] px-1 bg-primary text-on-primary font-label-badge text-[9px] rounded-full flex items-center justify-center leading-none">2</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- 1. Top Promo / Trust Ticker Bar -->
+<div class="w-full bg-primary text-on-primary py-2 px-margin-mobile flex items-center justify-between text-center overflow-hidden">
+<div class="flex items-center gap-space-xs mx-auto animate-pulse">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">verified</span>
+<p class="font-label-badge text-label-badge tracking-wider uppercase text-surface-bright">
+        Bebas Ongkir Seluruh Indonesia min. Rp 500rb <span class="mx-1 text-secondary-container opacity-60">|</span> Garansi 100% Sutra &amp; Katun Asli
+      </p>
+</div>
+</div>
+<!-- 2. Search & Quick Filters -->
+<section class="px-margin-mobile pt-3 pb-2 flex flex-col gap-2.5">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest text-on-surface pl-10 pr-10 py-2.5 rounded-full font-body-sm text-body-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Cari motif, kain sutra, kemeja..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<button aria-label="Filter" class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-surface-variant" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Category Pill Carousel -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="category-pills">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-badge text-label-badge uppercase tracking-wider shadow-sm">Semua</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary font-label-badge text-label-badge uppercase tracking-wider">Sutra Tulis</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary font-label-badge text-label-badge uppercase tracking-wider">Kemeja Pria</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary font-label-badge text-label-badge uppercase tracking-wider">Kebaya &amp; Gaun</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary font-label-badge text-label-badge uppercase tracking-wider">Cap Halus</button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary font-label-badge text-label-badge uppercase tracking-wider">Kain Jarik</button>
+</div>
+</section>
+<!-- 3. Hero Banner Section -->
+<section class="px-margin-mobile pt-2 pb-4">
+<div class="bg-surface-container-low rounded-xl p-4 shadow-sm flex flex-col gap-3 relative overflow-hidden">
+<!-- Decorative Motif Background Accent -->
+<div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-primary/5 pointer-events-none blur-xl"></div>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-badge text-label-badge uppercase tracking-[0.16em] text-secondary font-bold">
+          MAHAKARYA ADILUHUNG NUSANTARA
+        </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">
+        Keanggunan Warisan Luhur dalam Setiap Helai Kain Singhasari
+      </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Koleksi mahakarya batik tulis &amp; cap autentik, dipadukan siluet modern dengan canting para maestro pengrajin Jawa Timur &amp; Solo.
+      </p>
+<!-- Hero Card Image -->
+<div class="relative w-full rounded-lg overflow-hidden shadow-md mt-1">
+<img class="w-full h-64 object-cover object-top" data-alt="Editorial portrait photograph of an Indonesian royal couple dressed in bespoke Parang Barong and Prajnaparamita motifs, made with authentic golden soga natural dye on woven silk mori. Soft warm studio lighting highlighting intricate wax crackle lines, royal palace Singhasari atmosphere, dignified and warm elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDMBvpNa9vVy0AWTltfCAjzc0Co9wzeQ9Qq5qUX86uMcw8eLcLICVrN4OYiSE0KCb3tLkOezuQcG7B3yB0g5ubxgatmkBFF32xjxnVj7ufJfYsgpnKC7ZsHcC26KxEXQGqN6XNw-1b25M5rBeK1Zg-bAE2hhCZ4DOvM8JrBT7EzW18mV_LK_C7-VffUyRRhDw9zlRJDVbqGTRJ0QiuVmhmpIvlnuy2buJyUCz6qw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent flex flex-col justify-end p-3.5">
+<span class="inline-flex self-start px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-badge text-[10px] tracking-wider uppercase mb-1">
+            SERI MAHAKARYA 2025
+          </span>
+<p class="font-headline-sm text-headline-sm text-surface-bright font-serif">
+            Parang Barong Prajnaparamita
+          </p>
+<p class="font-body-sm text-body-sm text-secondary-fixed text-xs mt-0.5">
+            Edisi Terbatas Mahkota Dinasti Singhasari
+          </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 mt-2">
+<a class="w-full py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-center font-label-lg text-label-lg transition-colors shadow-sm flex items-center justify-center gap-2" href="#koleksi-unggulan">
+<span>Jelajahi Koleksi Eksklusif</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full py-2.5 px-4 rounded-lg bg-surface-container-high hover:bg-surface-variant text-primary text-center font-label-lg text-label-lg transition-colors flex items-center justify-center gap-1.5" href="#filosofi">
+<span class="material-symbols-outlined text-[18px] text-secondary">history_edu</span>
+<span>Pelajari Makna Motif</span>
+</a>
+</div>
+<!-- Trust Badges Strip -->
+<div class="grid grid-cols-3 gap-2 pt-2 mt-1">
+<div class="bg-surface-container-lowest rounded-lg p-2 flex flex-col items-center text-center shadow-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary mb-1">verified</span>
+<span class="font-label-badge text-[10px] leading-tight text-on-surface font-semibold">100% Sutra &amp; Mori Asli</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2 flex flex-col items-center text-center shadow-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary mb-1">eco</span>
+<span class="font-label-badge text-[10px] leading-tight text-on-surface font-semibold">Pewarna Alami Soga Jawa</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2 flex flex-col items-center text-center shadow-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary mb-1">workspace_premium</span>
+<span class="font-label-badge text-[10px] leading-tight text-on-surface font-semibold">Sertifikasi Kriya Pusaka</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Kategori Unggulan (Featured Categories) -->
+<section class="px-margin-mobile py-4 flex flex-col gap-3">
+<div class="flex items-end justify-between">
+<div>
+<span class="font-label-badge text-label-badge uppercase tracking-[0.14em] text-secondary block font-bold">
+          PILIHAN BUSANA WASTRA
+        </span>
+<h2 class="font-headline-sm text-headline-sm text-primary">
+          Kategori Unggulan
+        </h2>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors flex items-center gap-0.5 pb-0.5" href="#">
+<span>Lihat Semua</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- 2x2 Grid Categories with rich images -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Item A -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container shadow-sm flex flex-col aspect-[4/5]" href="#">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Handsome Javanese male model wearing a luxury formal long-sleeve batik shirt in deep brown soga tones, sitting on vintage carved teak chair. Warm natural light showing crisp tailoring and pure silk sheen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK0Fd6LntA0_NXLpmzV9ZLKevxC-PHiuvOCaNsP4iihzeBFG4rZoW9BZ0KMi-s0WTHwRzuyU-nW5wxo2NVx_LwfpphcKt6rCFZ-TlED9aMqArZVze2-pL-XO8XRh-WC8X6T1YV-6rnGsnqtNx5SiBddh6_a4eVYOKFg56A3iQw2JnNcoSVvm49sZfJT6cyZ08lqJy9ufXU3NEDN8VbqVNvecDHwtrIrApecWUCqQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent flex flex-col justify-end p-2.5">
+<span class="font-title-md text-title-md text-surface-bright leading-tight">Pakaian Pria</span>
+<span class="font-body-sm text-[11px] text-primary-fixed leading-tight mt-0.5">Kemeja Sutra &amp; Katun Formal</span>
+</div>
+</a>
+<!-- Item B -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container shadow-sm flex flex-col aspect-[4/5]" href="#">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Elegant Indonesian woman wearing high-end contemporary kebaya and hand-drawn canting batik silk outer in warm terracotta and gold hues. Subtle antique hair ornament, serene studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGTwLB-1ipELVjq46xHdrIb329qZqn3oayUAloXKuirwvZqMfFXHA32F3cm02VQrkdXvgSCNKRx0FKUNL665NwkqMDFDtpx_wdZod21-kmh9nZC4wG3gwZW46gJaGrBZWEv4J9_Jbh5JVfkKdmcq81kMoyXQjylq3yKvKYRUaTgkBOKv-eKj4FwesHeQMC7U1XFNN7WxLyVZ1q01YGRGaci4m6Nwy1k8wkv-pWIg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent flex flex-col justify-end p-2.5">
+<span class="font-title-md text-title-md text-surface-bright leading-tight">Pakaian Wanita</span>
+<span class="font-body-sm text-[11px] text-primary-fixed leading-tight mt-0.5">Kebaya Modern &amp; Blouse Tulis</span>
+</div>
+</a>
+<!-- Item C -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container shadow-sm flex flex-col aspect-[4/5]" href="#">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Flat lay of hand-drawn traditional Javanese jarik cloth with intricate Sidomukti and Truntum patterns. Folded on polished timber, natural soga brown and cream dye crackles visible in macro texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnECWcYHcN_1c2pJK9h7lba9wCA1HFEbcmJ8BT-IRs5dtnHwS3MdKd0TdZmL3v6QT3fXKQFeBzqLzRGSqWBoxgNx58QJAliVfN213nIRo5MxEUZMff0V1cLWHGAfOQdhpgJi_QYuI_PQAMlfI8jVbafsx1-h2M8FZlyX5oqICTJa4cjwP4P2BfiJf8QCMoukZpSKG0ml_QtY1JukqEjp6WJmn1uHtD8cUivsLQKQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent flex flex-col justify-end p-2.5">
+<span class="font-title-md text-title-md text-surface-bright leading-tight">Kain Jarik &amp; Selendang</span>
+<span class="font-body-sm text-[11px] text-primary-fixed leading-tight mt-0.5">Lembaran Halus Upacara Adat</span>
+</div>
+</a>
+<!-- Item D -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container shadow-sm flex flex-col aspect-[4/5]" href="#">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Master batik artisan drawing intricate gold accents on a Singhasari royal heritage motif with a brass canting pen, hot natural beeswax, warm warm amber lighting, artisanal heritage studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsfxwcry2sF2K1CNDjuxQJZCzZPP1tTfPuYzZeFDFdzqbUAZnGlZ0rLIK3br1ouStAe_UtWNNglO-6R-s3W1EG66lrqVmzcgIRyugqey2IpdGF7bqOwg8ZjK2GQGllqF7xWCRrsaLtbp4fkI-48KWZ0-82BJ8zvhkYYBoDWt-UxSRiEK_IfM_AN2K-Y0zh4xtlUJoWsZIBkry2ShjnhbbKnH4VzHwbBwjD4W05Ag"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent flex flex-col justify-end p-2.5">
+<span class="font-title-md text-title-md text-surface-bright leading-tight">Mahakarya Keraton</span>
+<span class="font-body-sm text-[11px] text-primary-fixed leading-tight mt-0.5">Edisi Koleksi Terbatas Langka</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 5. Karya Pilihan Terbaik (Best Sellers / Curated Pieces) -->
+<section class="px-margin-mobile py-4 flex flex-col gap-3" id="koleksi-unggulan">
+<div>
+<span class="font-label-badge text-label-badge uppercase tracking-[0.14em] text-secondary block font-bold">
+        KOLEKSI FAVORIT PELANGGAN
+      </span>
+<h2 class="font-headline-sm text-headline-sm text-primary">
+        Karya Pilihan Terbaik
+      </h2>
+</div>
+<!-- Product Filter Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+<button class="shrink-0 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-badge text-label-badge font-bold">Semua</button>
+<button class="shrink-0 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Batik Tulis Halus</button>
+<button class="shrink-0 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Kemeja Pria</button>
+<button class="shrink-0 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Gaun &amp; Tunik</button>
+<button class="shrink-0 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge">Kain Jarik</button>
+</div>
+<!-- 2-Column Product Cards -->
+<div class="grid grid-cols-2 gap-3 mt-1">
+<!-- Card 1 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Premium long sleeve Javanese batik shirt in Parang Barong motif on pure woven silk mori, tailored slim fit, warm brown and antique ochre colors, studio catalog photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1F5RlpO9SuyN6MsdGROptKjnHAbm7q-8Q2mmUQ6j3qCM8_yZrifmxaTb-x9AuckWYb53l7Q-h3PZDT-cvvs5gB3HuSP7QSqeqmT11m0012u0P4bMz2oitRnvfD18ONYMrs0X6HRkKTMIQdGoYyhoUZVVcn_Y76BMWQiRt70FKuHlccNk20XNWEE1FgIDBpJx-KHsinFHpG9ISUEPC_QqMRoxmhp6lHG9S73vvSQ"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-tertiary text-on-tertiary rounded font-label-badge text-[9px] uppercase tracking-wider">
+            Tulis Alus
+          </span>
+<button aria-label="Simpan ke Wishlist" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-bright/80 backdrop-blur-sm flex items-center justify-center text-primary shadow-xs hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+</button>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between gap-1">
+<div>
+<div class="flex items-center gap-1 text-secondary mb-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-[11px] font-bold">4.9</span>
+<span class="text-outline text-[10px]">(128)</span>
+</div>
+<h3 class="font-title-md text-[14px] leading-snug text-primary font-serif font-bold line-clamp-1">Kemeja Parang Barong</h3>
+<p class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">Sutra ATBM Pewarna Soga</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-md text-[13px] font-bold text-primary">Rp 1.450.000</span>
+<button aria-label="Tambah ke keranjang" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Flowing modern kimono outer batik for women featuring fine Sekar Jagad floral patchwork pattern in subtle ivory and soga tones, draped on elegant mannequin with gold belt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5VgfFKjs0egxTKUF6te1Z-XO8hVWfH6V-F5VV8UR0-TZiPFpixkrUtCZ060feOPnFacsbVup6FLXk8HVmb21HNIhU3yesrvJsWHcpd6ec-En1I7EHB5yiIPZl_xUMasnyA3VzaQyJRniQaoHvc5vijS-oCKKOy8KKW1TN7vCczmL4GaWHL3DAMSEoywPWWUJXIexUiaCEGTlgA_b989GXx9Ye40zce_CczqL-Xw"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-badge text-[9px] uppercase tracking-wider">
+            Cap Halus
+          </span>
+<span class="absolute bottom-2 left-2 px-1.5 py-0.5 bg-error text-on-error rounded font-label-badge text-[9px] uppercase font-bold">
+            -8%
+          </span>
+<button aria-label="Simpan ke Wishlist" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-bright/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-xs hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span>
+</button>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between gap-1">
+<div>
+<div class="flex items-center gap-1 text-secondary mb-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-[11px] font-bold">5.0</span>
+<span class="text-outline text-[10px]">(94)</span>
+</div>
+<h3 class="font-title-md text-[14px] leading-snug text-primary font-serif font-bold line-clamp-1">Kimono Sekar Jagad</h3>
+<p class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">Katun Primissima Ken Dedes</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-label-badge text-[10px] line-through text-outline">Rp 950.000</span>
+<span class="font-title-md text-[13px] font-bold text-primary">Rp 875.000</span>
+</div>
+<button aria-label="Tambah ke keranjang" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Traditional folded ceremonial Javanese cloth jarik in regal Sidomukti Prada gold leaf embellishment, rich chocolate and cream palette, royal wedding collection catalog photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFbfZR3LIR56uJ_tY4zdREq8AiTWKZ9ZxQtO-DQCqciApVyikf9QmrR36R21g9NKB4Rt5e_rGMFtNA5qaqI5Bcp6yEHvwgDQc8BvzdbOWdtFyg8lKdXbTTurzT-LhE63ulNrvEMm2rXrmW7-_Wi_0bWIxkGNrrarB-1fdD3ts1jNlIUjyBzNNRbi7v0i8dD5xm0HbLun8t1X6k55HIsOK3ESFY6ms28Me07WdmNQ"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-tertiary text-on-tertiary rounded font-label-badge text-[9px] uppercase tracking-wider">
+            Tulis Alus
+          </span>
+<button aria-label="Simpan ke Wishlist" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-bright/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-xs hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span>
+</button>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between gap-1">
+<div>
+<div class="flex items-center gap-1 text-secondary mb-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-[11px] font-bold">5.0</span>
+<span class="text-outline text-[10px]">(46)</span>
+</div>
+<h3 class="font-title-md text-[14px] leading-snug text-primary font-serif font-bold line-clamp-1">Jarik Sidomukti Emas</h3>
+<p class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">Upacara Adat Pawiwahan</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-md text-[13px] font-bold text-primary">Rp 2.100.000</span>
+<button aria-label="Tambah ke keranjang" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Chic modern asymmetric workwear blouse for professional woman in Kawung Prabu Anom motif, structured modern silhouette with traditional canting detailing, warm natural aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs32tsJyGyOYmFtXe1kQhgr_hMTqBfUlu71mThqdBGYw16XGpuN6iZhJXzDsOPsghAeMN3nyd6sPvGe6CUTq0HlvhIkgFoMz8P5vPZmLUcDJMrqc88wAs3-t_k85lvxfY_YJVugq5uPpPBCI2BCq1XsU3KpjjQiZsN2b_0Ta21AtN825Tc4no03lslT67zM7yMz_WhOVuj1RG6giWscsWB-lMjOMFhpuJ6sIlswQ"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-surface-container-highest text-on-surface rounded font-label-badge text-[9px] uppercase tracking-wider">
+            Cap Kombinasi
+          </span>
+<button aria-label="Simpan ke Wishlist" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-bright/80 backdrop-blur-sm flex items-center justify-center text-primary shadow-xs hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+</button>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between gap-1">
+<div>
+<div class="flex items-center gap-1 text-secondary mb-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-[11px] font-bold">4.8</span>
+<span class="text-outline text-[10px]">(73)</span>
+</div>
+<h3 class="font-title-md text-[14px] leading-snug text-primary font-serif font-bold line-clamp-1">Blouse Kawung Anom</h3>
+<p class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">Modern Asymmetric Workwear</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-title-md text-[13px] font-bold text-primary">Rp 650.000</span>
+<button aria-label="Tambah ke keranjang" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Filosofi & Kearifan Nilai Luhur -->
+<section class="px-margin-mobile py-5 bg-surface-container-low my-2" id="filosofi">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-badge text-label-badge uppercase tracking-[0.16em] text-secondary font-bold">
+          HIKAYAT &amp; KEBAJIKAN ADILUHUNG
+        </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-serif">
+        Dari Candi Singhasari Hingga Sentuhan Canting Masa Kini
+      </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Setiap guratan canting bukan sekadar ornamen estetika, melainkan untaian doa dan mantra keselarasan kosmis yang diwariskan dari relief agung Prajnaparamita.
+      </p>
+</div>
+<!-- Swipeable Philosophy Cards -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pt-3 pb-2">
+<!-- Motif Kawung -->
+<div class="shrink-0 w-64 bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
+<span class="material-symbols-outlined text-[18px]">lens_blur</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-serif mb-1">Motif Kawung</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs leading-relaxed">
+            Menyimbolkan kesucian hati, ketetapan budi pekerti luhur, serta keseimbangan empat penjuru arah mata angin (“Sedulur Papat Limo Pancer”).
+          </p>
+</div>
+<div class="pt-3 mt-2 flex items-center justify-between text-secondary">
+<span class="font-label-badge text-[10px] uppercase tracking-wider font-semibold">Simbol Kesucian</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Motif Parang Rusak -->
+<div class="shrink-0 w-64 bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
+<span class="material-symbols-outlined text-[18px]">waves</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-serif mb-1">Motif Parang Rusak</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs leading-relaxed">
+            Lekukan ombak samudra menghantam karang, melambangkan jiwa pantang menyerah, keteguhan hati para pemimpin ksatria dalam menegakkan dharma.
+          </p>
+</div>
+<div class="pt-3 mt-2 flex items-center justify-between text-secondary">
+<span class="font-label-badge text-[10px] uppercase tracking-wider font-semibold">Semangat Ksatria</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+<!-- Motif Sidomukti -->
+<div class="shrink-0 w-64 bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
+<span class="material-symbols-outlined text-[18px]">park</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-serif mb-1">Motif Sidomukti</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs leading-relaxed">
+            Dari kata “Sido” (terwujud) dan “Mukti” (kebahagiaan abadi). Doa restu kemakmuran lahiriah dan batiniah bagi pemakainya.
+          </p>
+</div>
+<div class="pt-3 mt-2 flex items-center justify-between text-secondary">
+<span class="font-label-badge text-[10px] uppercase tracking-wider font-semibold">Doa Kemakmuran</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Metrics strip -->
+<div class="grid grid-cols-3 gap-2 mt-4 pt-3 bg-surface-container rounded-lg p-3">
+<div class="text-center">
+<span class="font-headline-sm text-[20px] font-bold text-primary block">28+</span>
+<span class="font-label-badge text-[10px] text-on-surface-variant leading-tight block">Pengrajin Sepuh</span>
+</div>
+<div class="text-center">
+<span class="font-headline-sm text-[20px] font-bold text-primary block">100%</span>
+<span class="font-label-badge text-[10px] text-on-surface-variant leading-tight block">Pewarna Alami</span>
+</div>
+<div class="text-center">
+<span class="font-headline-sm text-[20px] font-bold text-primary block">1998</span>
+<span class="font-label-badge text-[10px] text-on-surface-variant leading-tight block">Tahun Berdiri</span>
+</div>
+</div>
+</section>
+<!-- 7. Editorial Lookbook Banner -->
+<section class="px-margin-mobile py-4">
+<div class="rounded-xl overflow-hidden bg-primary text-on-primary shadow-md relative">
+<div class="relative w-full h-52">
+<img class="w-full h-full object-cover" data-alt="Editorial fashion lookbook photograph of models wearing flowing evening gowns made from hand-painted Singhasari silk batik against a warm terracotta museum corridor with soft amber lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA-WndkIGZkuO79XSzJmvvp-3S26nAPtgJpczuCYGyA5T920sGzii1chP2v4Ehg1tKJepxbkN1fE4pjnhRxMxLein_WVESEx3qwO3G6k3qXvf-07xCfGXP5LsvjXUMgeQfSith3K5m3gA5BzNfG5GOYJYY04ebcs44IUyn6YSDxutBWlCCCzj2Ljdm_Fo7Nr5UPvQkPObxMo9UWV1cPjyX5jBQJgV2Cy4l3Bk_qQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent"></div>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded bg-secondary text-surface-container-lowest font-label-badge text-[10px] uppercase tracking-wider font-bold">
+            LOOKBOOK VOL. IX
+          </span>
+</div>
+</div>
+<div class="p-4 pt-1 flex flex-col gap-2.5">
+<h3 class="font-headline-sm text-headline-sm text-surface-bright font-serif">
+          Swarna Dwipa 2025
+        </h3>
+<p class="font-body-sm text-body-sm text-surface-container-high leading-relaxed">
+          Koleksi busana malam dan formal yang meredefinisi keanggunan keraton ke dalam potongan kontemporer berkelas dunia.
+        </p>
+<!-- Highlights -->
+<ul class="flex flex-col gap-1.5 my-1">
+<li class="flex items-center gap-2 font-body-sm text-xs text-primary-fixed">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">check_circle</span>
+<span>Material Sutra Habutai &amp; Tenun ATBM Khusus</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-xs text-primary-fixed">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">check_circle</span>
+<span>Potongan Tailored Slim &amp; Draped Asymmetric</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-xs text-primary-fixed">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">check_circle</span>
+<span>Sertifikat Provenance Bertanda Tangan Kurator</span>
+</li>
+</ul>
+<button class="w-full py-2.5 mt-1 rounded-lg bg-surface-bright hover:bg-surface text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">menu_book</span>
+<span>Unduh Buku Tampilan (Lookbook)</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 8. Suara Sahabat Batik Singhasari (Testimonials) -->
+<section class="px-margin-mobile py-4 flex flex-col gap-3">
+<div>
+<span class="font-label-badge text-label-badge uppercase tracking-[0.14em] text-secondary block font-bold">
+        SUARA SAHABAT BATIK
+      </span>
+<h2 class="font-headline-sm text-headline-sm text-primary">
+        Testimoni &amp; Apresiasi
+      </h2>
+</div>
+<!-- Horizontal scroll reviews -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar py-1">
+<!-- Review 1 -->
+<div class="shrink-0 w-72 bg-surface-container-low rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface italic line-clamp-3">
+            “Jahitan kemeja batiknya sangat presisi dan bahannya luar biasa adem dipakai seharian untuk resepsi kenegaraan. Corak soga aslinya sangat berwibawa.”
+          </p>
+</div>
+<div class="flex items-center gap-2.5 pt-3 mt-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
+            GR
+          </div>
+<div>
+<h4 class="font-label-lg text-[13px] text-primary font-bold">Ibu Gayatri Ratnaningsih</h4>
+<p class="font-body-sm text-[11px] text-outline">Kolektor Seni • Jakarta</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="shrink-0 w-72 bg-surface-container-low rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface italic line-clamp-3">
+            “Motif Parang Barong-nya terasa sakral namun siluetnya pas dan modern. Benar-benar terasa aura kain warisan keraton Jawa.”
+          </p>
+</div>
+<div class="flex items-center gap-2.5 pt-3 mt-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">
+            RH
+          </div>
+<div>
+<h4 class="font-label-lg text-[13px] text-primary font-bold">Bpk. Raden Hendra K.</h4>
+<p class="font-body-sm text-[11px] text-outline">Pengusaha • Surabaya</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="shrink-0 w-72 bg-surface-container-low rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface italic line-clamp-3">
+            “Batik tulis Ken Dedes-nya luar biasa halus. Ada sertifikat makna filosofinya yang ditulis langsung kurator atelier. Sangat bernilai seni.”
+          </p>
+</div>
+<div class="flex items-center gap-2.5 pt-3 mt-2">
+<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-bold text-xs">
+            AW
+          </div>
+<div>
+<h4 class="font-label-lg text-[13px] text-primary font-bold">Dr. Annisa Wardani</h4>
+<p class="font-body-sm text-[11px] text-outline">Akademisi Budaya • Malang</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Artikel & Edukasi Budaya (Blog Teaser) -->
+<section class="px-margin-mobile py-4 flex flex-col gap-3">
+<div class="flex items-end justify-between">
+<div>
+<span class="font-label-badge text-label-badge uppercase tracking-[0.14em] text-secondary block font-bold">
+          WARTA &amp; KHAZANAH BATIK
+        </span>
+<h2 class="font-headline-sm text-headline-sm text-primary">
+          Artikel &amp; Edukasi Budaya
+        </h2>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors flex items-center gap-0.5 pb-0.5" href="#">
+<span>Semua</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- 3 Clean Mobile Cards -->
+<div class="flex flex-col gap-2.5">
+<!-- Article 1 -->
+<a class="bg-surface-container-low rounded-xl p-3 shadow-sm flex items-center gap-3 hover:bg-surface-container transition-colors" href="#">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0" data-alt="Close up photograph of ancient Parang motif batik hand drawn on raw cotton mori, displaying natural dark brown cracks from natural wax resist dyeing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1fbPzRhV0dnkdZDDX7IIhox2lAFTUs-2RsEyHhfNmPcXAwm49xIItF6Eo7AveNxyGmhsG-bPha1seKxq7q6bLRELsnb9Q9pyJvEhhBrfkJZP0x3P7o1HWsJLSLTZXlieHlmwG6RixkRQGQEgJWsFyBPwPaW85oixivTOf_88ZQIQXHSD0DNfco66pO4llUZAhsjDmS6bhB8qIyrkJSGXdVS1A8Sv5RtzGufc-Kw"/>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-badge text-[10px] text-secondary font-semibold uppercase">5 mnt baca • Filosofi</span>
+<h3 class="font-title-md text-[14px] text-primary font-serif font-bold leading-snug line-clamp-2 mt-0.5">
+            Makna Filosofis Motif Parang dalam Warisan Dinasti Jawa
+          </h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Menyelami pesan keberanian dan kepemimpinan luhur...</span>
+</div>
+</a>
+<!-- Article 2 -->
+<a class="bg-surface-container-low rounded-xl p-3 shadow-sm flex items-center gap-3 hover:bg-surface-container transition-colors" href="#">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0" data-alt="Side by side comparison of a traditional brass canting pen tool and a copper stamp cap for batik textile processing with melting wax pot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIoxKP1xTuKcDJeAQO6l4f0uZkLRJ83J-4Pdv-_3XgkzzQG_DMECR7Uh_TMifBG4SBtikQPq5BYfy2oRll5ASh8BAc2cb3cRykbduysSzFYp7YKPC4q6QIr9Q7O8ADY0Nfbox-Zj_lesCmD35IHZH8I_AnZsDsvmK7z8QW7gAyvx9r_IgywDNrCXzdj74Ii1AQgk38f-OzU993Ba87zeyNBKFvbkFKrqQYC9zNIQ"/>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-badge text-[10px] text-secondary font-semibold uppercase">4 mnt baca • Panduan Seni</span>
+<h3 class="font-title-md text-[14px] text-primary font-serif font-bold leading-snug line-clamp-2 mt-0.5">
+            Perbedaan Mendasar Batik Tulis Canting vs Batik Tradisional Cap
+          </h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Cara mengenali guratan tangan asli dan keistimewaannya...</span>
+</div>
+</a>
+<!-- Article 3 -->
+<a class="bg-surface-container-low rounded-xl p-3 shadow-sm flex items-center gap-3 hover:bg-surface-container transition-colors" href="#">
+<img class="w-20 h-20 rounded-lg object-cover shrink-0" data-alt="Natural dried soapberries or buah lerak in a wooden bowl next to folded silk batik textile, organic natural textile care aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEcSzxNp4Zmp_lzSs3lSSQz2Da2NXWoDohDZgNaXhtEx68dK5NDm3Ubzsp6pRRWxQBn2ZY1qKUznVj9G_yXVeBoIQLaXRCXt1aEyNZOmS2_EPaUjodchZq-ucjEatlCIGSJhG1iYqBa8Rbcxv10v_NKSutE1HDnZ-DgytST8XrGxjykocqWbPHG86f9PaBXeKUinnwMf6-okgbhTec1udFZO8OIHfzQKKsbiBm8g"/>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-badge text-[10px] text-secondary font-semibold uppercase">3 mnt baca • Perawatan</span>
+<h3 class="font-title-md text-[14px] text-primary font-serif font-bold leading-snug line-clamp-2 mt-0.5">
+            Panduan Merawat Kain Sutra Batik Menggunakan Buah Lerak
+          </h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Tips menjaga kilau warna alami soga tetap tahan puluhan tahun...</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 10. Newsletter & Community Callout -->
+<section class="px-margin-mobile py-5">
+<div class="bg-surface-container rounded-xl p-4 shadow-sm flex flex-col gap-3 text-center relative overflow-hidden">
+<!-- Filigree badge icon -->
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mx-auto shadow-xs">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-primary font-serif">
+          Paguyuban Sahabat Singhasari
+        </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs leading-relaxed max-w-xs mx-auto">
+          Dapatkan voucher sambutan <strong>Rp 100.000</strong> serta undangan eksklusif ke peluncuran motif mahakarya edisi terbatas.
+        </p>
+</div>
+<form class="flex flex-col gap-2 mt-1" onsubmit="event.preventDefault();">
+<input class="w-full bg-surface-container-lowest text-on-surface px-3.5 py-2.5 rounded-lg font-body-sm text-body-sm shadow-xs focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Masukkan alamat email Anda" type="email"/>
+<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm flex items-center justify-center gap-1.5" type="submit">
+<span>Daftar Sekarang</span>
+<span class="material-symbols-outlined text-[16px]">done</span>
+</button>
+</form>
+<span class="font-label-badge text-[10px] text-outline">
+        Kami menghargai privasi Anda • Berhenti berlangganan kapan saja
+      </span>
+</div>
+</section>
+<!-- Floating WhatsApp VIP Concierge Consultation -->
+<div class="fixed right-4 bottom-20 z-40">
+<a aria-label="Konsultasi Ahli Batik via WhatsApp" class="flex items-center gap-2 bg-primary text-on-primary pl-3 pr-3.5 py-2 rounded-full shadow-lg hover:bg-primary-container transition-all scale-100 active:scale-95" href="https://wa.me/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">support_agent</span>
+<span class="font-label-badge text-[11px] tracking-wide font-bold">Tanya Kurator</span>
+</a>
+</div>
+</div>
+<script>
+  (function() {
+    // Category pill active toggle micro-interaction
+    const pillsContainer = document.getElementById('category-pills');
+    if (pillsContainer) {
+      const buttons = pillsContainer.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.className = 'shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge uppercase tracking-wider';
+          });
+          btn.className = 'shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-badge text-label-badge uppercase tracking-wider shadow-sm';
+        });
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_16px_rgba(74,46,24,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-11 transition-colors text-primary font-bold" data-path="beranda" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-md text-label-md">Beranda</span></a><a class="flex flex-col items-center justify-center flex-1 h-11 text-on-surface-variant hover:text-primary transition-colors" data-path="katalog" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome_mosaic</span><span class="font-label-md text-label-md">Katalog</span></a><a class="flex flex-col items-center justify-center flex-1 h-11 text-on-surface-variant hover:text-primary transition-colors" data-path="filosofi-dan-kisah" href="#"><span class="material-symbols-outlined text-[22px]">menu_book</span><span class="font-label-md text-label-md">Filosofi</span></a><a class="flex flex-col items-center justify-center flex-1 h-11 text-on-surface-variant hover:text-primary transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite_border</span><span class="font-label-md text-label-md">Wishlist</span></a><a class="flex flex-col items-center justify-center flex-1 h-11 text-on-surface-variant hover:text-primary transition-colors" data-path="akun-saya" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span><span class="font-label-md text-label-md">Akun</span></a></div></nav></body></html>

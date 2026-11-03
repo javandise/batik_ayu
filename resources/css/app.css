@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-mori: #fcf9f4;
+    --color-parchment: #f3ece2;
+    --color-parchment-deep: #ebe8e3;
+    --color-soga: #6b4226;
+    --color-soga-dark: #4a2e18;
+    --color-soga-ink: #24160e;
+    --color-soga-muted: #7b695b;
+    --color-emas: #c5a059;
+    --color-indigo-keraton: #1e293b;
+    --color-olive-wilis: #4a5d4e;
+}
+
+@layer base {
+    html {
+        background: var(--color-mori);
+        color: var(--color-soga-ink);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.01em;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 font-semibold text-mori transition;
+        background: var(--color-soga);
+        border: 1px solid var(--color-soga-dark);
+    }
+
+    .btn-primary:hover {
+        background: var(--color-soga-dark);
+        box-shadow: 0 2px 8px rgb(74 46 24 / 0.2);
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 font-semibold text-soga-dark transition;
+        background: transparent;
+        border: 1.5px solid var(--color-emas);
+    }
+
+    .btn-secondary:hover {
+        background: rgb(197 160 89 / 0.1);
+        color: var(--color-soga);
+    }
+
+    .surface-card {
+        @apply rounded-lg border;
+        background: var(--color-parchment);
+        border-color: rgb(107 66 38 / 0.08);
+    }
+
+    .input-heritage {
+        @apply w-full rounded border bg-white px-4 py-3 outline-none transition;
+        border-color: rgb(107 66 38 / 0.2);
+    }
+
+    .input-heritage:focus {
+        border-color: var(--color-soga);
+        box-shadow: 0 0 0 3px rgb(197 160 89 / 0.25);
+    }
+
+    .label-badge {
+        @apply inline-flex items-center rounded border px-2 py-1 text-[11px] font-bold uppercase tracking-[0.08em];
+    }
+}
+
+/* Alpine transition helpers used by drawers/modals. */
+.drawer-enter {
+    transition: transform 300ms ease-out, opacity 300ms ease-out;
+}
+
+.drawer-start-enter {
+    transform: translateX(100%);
+    opacity: 0;
+}

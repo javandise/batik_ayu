@@ -1,0 +1,1 @@
+@php($article = null)<x-admin.layout heading="Tambah artikel" title="Tambah artikel — Admin"><h2 class="mb-6 font-display text-3xl text-soga-dark">Tambah artikel</h2><form method="POST" action="{{ route('admin.articles.store') }}" class="surface-card grid gap-5 p-6">@csrf @include('admin.articles._form')<x-ui.button type="submit">Simpan</x-ui.button></form></x-admin.layout>

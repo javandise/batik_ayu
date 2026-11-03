@@ -1,0 +1,1 @@
+<div x-data="{ toasts: [] }" x-on:toast.window="toasts.push($event.detail); setTimeout(() => toasts.shift(), 4000)" class="fixed bottom-5 right-5 z-50 space-y-2"><template x-for="toast in toasts"><div x-transition class="rounded bg-soga px-4 py-3 text-sm text-mori shadow-lg" x-text="toast.message || toast"></div></template></div>

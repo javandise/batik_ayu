@@ -1,0 +1,2 @@
+@props(['items' => []])
+<nav aria-label="Breadcrumb" {{ $attributes->merge(['class' => 'mb-6']) }}><ol class="flex flex-wrap items-center gap-2 text-sm text-soga-muted"><li><a href="{{ url('/') }}" class="hover:text-soga">Beranda</a></li>@foreach($items as $label => $url)<li aria-hidden="true">/</li><li>@if($url)<a href="{{ $url }}" class="hover:text-soga">{{ $label }}</a>@else<span class="text-soga">{{ $label }}</span>@endif</li>@endforeach</ol></nav>

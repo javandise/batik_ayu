@@ -1,0 +1,2 @@
+@props(['eyebrow' => null, 'title' => null, 'description' => null])
+<div {{ $attributes->merge(['class' => 'mb-8']) }}>@if($eyebrow)<p class="mb-2 text-xs font-bold uppercase tracking-widest text-emas">{{ $eyebrow }}</p>@endif<h2 class="font-display text-3xl font-semibold text-soga-dark">{{ $title ?? $slot }}</h2>@if($description)<p class="mt-2 max-w-2xl text-sm text-soga-muted">{{ $description }}</p>@endif</div>

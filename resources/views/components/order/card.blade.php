@@ -1,0 +1,2 @@
+@props(['number', 'date' => null, 'status' => null, 'total' => 0])
+<div {{ $attributes->merge(['class' => 'surface-card flex flex-wrap items-center justify-between gap-4 p-5']) }}><div><p class="font-semibold text-soga-dark">#{{ $number }}</p>@if($date)<p class="text-xs text-soga-muted">{{ $date }}</p>@endif</div><div class="flex items-center gap-4">@if($status)<x-ui.badge variant="gold">{{ $status }}</x-ui.badge>@endif<x-product.price :amount="$total"/></div>{{ $slot }}</div>

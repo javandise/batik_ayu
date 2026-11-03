@@ -1,0 +1,2 @@
+@props(['title' => 'Belum ada data', 'description' => null])
+<div {{ $attributes->merge(['class' => 'py-16 text-center']) }}><div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-parchment text-emas">○</div><h2 class="font-display text-2xl text-soga-dark">{{ $title }}</h2>@if($description)<p class="mt-2 text-sm text-soga-muted">{{ $description }}</p>@endif{{ $slot }}</div>

@@ -1,0 +1,1 @@
+<x-admin.layout heading="Tambah kategori" title="Tambah kategori — Admin"><h2 class="mb-6 font-display text-3xl text-soga-dark">Tambah kategori</h2><form method="POST" action="{{ route('admin.categories.store') }}" class="surface-card grid gap-5 p-6">@csrf @include('admin.categories._form')<x-ui.button type="submit">Simpan</x-ui.button></form></x-admin.layout>

@@ -1,0 +1,1 @@
+<x-admin.layout heading="Tambah reservasi" title="Tambah reservasi — Admin"><h2 class="font-display text-3xl text-soga-dark">Tambah reservasi</h2><p class="mt-3 text-soga-muted">Reservasi dibuat dari formulir publik.</p></x-admin.layout>
