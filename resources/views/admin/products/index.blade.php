@@ -5,6 +5,10 @@
         <h2 class="font-display text-3xl font-semibold text-soga-dark">Produk</h2>
         <x-ui.button :href="route('admin.products.create')">Tambah produk</x-ui.button>
     </div>
+    <form class="mb-5 flex flex-wrap gap-3" method="GET">
+        <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama atau SKU..." class="input-heritage w-64">
+        <x-ui.button type="submit">Cari</x-ui.button>
+    </form>
 
     <div class="surface-card overflow-hidden">
         @if($products->isEmpty())

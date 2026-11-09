@@ -14,6 +14,7 @@
         <x-ui.input label="Harga (Rp)" name="price" type="number" :value="old('price', $product?->price)" required />
         <x-ui.input label="Harga pembanding (Rp)" name="compare_price" type="number" :value="old('compare_price', $product?->compare_price)" />
         <x-ui.input label="Stok" name="stock" type="number" :value="old('stock', $product?->stock ?? 0)" required />
+        <x-ui.input label="Berat (gram)" name="weight_grams" type="number" :value="old('weight_grams', $product?->weight_grams)" />
     </div>
 
     <div class="space-y-5">

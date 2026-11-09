@@ -35,4 +35,17 @@ return [
         ],
     ],
 
+    'rajaongkir' => [
+        'key' => env('RAJAONGKIR_API_KEY'),
+        'base_url' => env('RAJAONGKIR_BASE_URL', 'https://rajaongkir.komerce.id/api/v1'),
+        'origin' => env('RAJAONGKIR_ORIGIN_ID'),
+    ],
+
+    'duitku' => [
+        'merchant_code' => env('DUITKU_MERCHANT_CODE'),
+        'api_key' => env('DUITKU_API_KEY'),
+        'base_url' => env('DUITKU_BASE_URL', 'https://sandbox.duitku.com/webapi/api/merchant'),
+        'expiry_minutes' => (int) env('DUITKU_EXPIRY_MINUTES', 1440),
+        'payment_method' => env('DUITKU_PAYMENT_METHOD', 'VC'),
+    ],
 ];

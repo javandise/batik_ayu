@@ -9,8 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table): void {
-            $table->boolean('is_admin')->default(false)->after('password');
-            $table->string('phone')->nullable()->after('is_admin');
+            $table->string('phone')->nullable()->after('password');
             $table->text('address')->nullable()->after('phone');
             $table->string('city')->nullable()->after('address');
             $table->string('postal_code')->nullable()->after('city');
@@ -20,7 +19,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table): void {
-            $table->dropColumn(['is_admin', 'phone', 'address', 'city', 'postal_code']);
+            $table->dropColumn(['phone', 'address', 'city', 'postal_code']);
         });
     }
 };

@@ -13,9 +13,18 @@ use Illuminate\View\View;
 
 final class ProductController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.products.index', ['products' => Product::query()->latest()->paginate(20)]);
+        $q = trim((string) $request->query('q'));
+        $products = Product::query()
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('name', 'like', "%{$q}%")
+                ->orWhere('sku', 'like', "%{$q}%")))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.products.index', ['products' => $products, 'q' => $q]);
     }
 
     public function create(): View

@@ -8,11 +8,25 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ArticleRequest;
 use App\Models\Article;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 final class ArticleController extends Controller
 {
-    public function index(): View { return view('admin.articles.index', ['articles' => Article::query()->latest()->paginate(20)]); }
+    public function index(Request $request): View
+    {
+        $q = trim((string) $request->query('q'));
+        $articles = Article::query()
+            ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('title', 'like', "%{$q}%")
+                ->orWhere('category', 'like', "%{$q}%")
+                ->orWhere('author', 'like', "%{$q}%")))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.articles.index', ['articles' => $articles, 'q' => $q]);
+    }
     public function create(): View { return view('admin.articles.create'); }
     public function store(ArticleRequest $request): RedirectResponse
     {

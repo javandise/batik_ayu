@@ -9,16 +9,17 @@ use App\Http\Requests\CheckoutRequest;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
-use Illuminate\Support\Facades\DB;
+use App\Services\Cart;
+use App\Services\CheckoutQuote;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 final class StorefrontController extends Controller
 {
-    private const CART_KEY = 'cart';
-
     public function home(): View
     {
         $featured = Product::query()
@@ -37,7 +38,7 @@ final class StorefrontController extends Controller
         return view('storefront.home', [
             'featured' => $featured,
             'latest' => $latest,
-            'cartCount' => $this->cartCount(),
+            'cartCount' => app(Cart::class)->count(),
             'wishlistCount' => count(session('wishlist', [])),
         ]);
     }
@@ -56,7 +57,8 @@ final class StorefrontController extends Controller
             ->when($filters['sort'] !== 'harga_asc' && $filters['sort'] !== 'harga_desc' && $filters['sort'] !== 'terbaru', fn ($q) => $q->orderByDesc('sold_count'))
             ->paginate(12)->withQueryString();
         $categories = Category::query()->where('is_active', true)->orderBy('type')->orderBy('sort')->get()->groupBy('type');
-        return view('storefront.catalog', ['products' => $products, 'categories' => $categories, 'filters' => $filters, 'cartCount' => $this->cartCount(), 'wishlistCount' => count(session('wishlist', []))]);
+
+        return view('storefront.catalog', ['products' => $products, 'categories' => $categories, 'filters' => $filters, 'cartCount' => app(Cart::class)->count(), 'wishlistCount' => count(session('wishlist', []))]);
     }
 
     public function product(Product $product): View
@@ -73,22 +75,25 @@ final class StorefrontController extends Controller
         return view('storefront.product', [
             'product' => $product,
             'related' => $related,
-            'cartCount' => $this->cartCount(),
+            'cartCount' => app(Cart::class)->count(),
         ]);
     }
 
     public function cart(): View
     {
+        $cart = app(Cart::class);
+        $items = $cart->items();
+
         return view('storefront.cart', [
-            'items' => $this->cartItems(),
-            'subtotal' => $this->cartSubtotal(),
-            'cartCount' => $this->cartCount(),
+            'items' => $items,
+            'subtotal' => $cart->subtotal($items),
+            'cartCount' => $cart->count($items),
         ]);
     }
 
-    public function add(CartRequest $request): RedirectResponse
+    public function add(CartRequest $request): RedirectResponse|JsonResponse
     {
-        $cart = session()->get(self::CART_KEY, []);
+        $cart = session()->get(Cart::KEY, []);
         $id = (int) $request->integer('product_id');
         $qty = (int) $request->integer('quantity');
 
@@ -98,21 +103,30 @@ final class StorefrontController extends Controller
             'variant' => $request->input('variant'),
         ];
 
-        session()->put(self::CART_KEY, $cart);
+        session()->put(Cart::KEY, $cart);
 
-        return back()->with('status', 'Produk masuk keranjang.');
+        $message = 'Produk masuk keranjang.';
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'count' => app(Cart::class)->count(),
+                'message' => $message,
+            ]);
+        }
+
+        return back()->with('status', $message);
     }
 
     public function update(CartRequest $request): RedirectResponse
     {
-        $cart = session()->get(self::CART_KEY, []);
+        $cart = session()->get(Cart::KEY, []);
         $id = (int) $request->integer('product_id');
         $qty = (int) $request->integer('quantity');
 
         if (isset($cart[$id])) {
             $cart[$id]['quantity'] = $qty;
             $cart[$id]['variant'] = $request->input('variant', $cart[$id]['variant'] ?? null);
-            session()->put(self::CART_KEY, $cart);
+            session()->put(Cart::KEY, $cart);
         }
 
         return back()->with('status', 'Keranjang diperbarui.');
@@ -120,44 +134,56 @@ final class StorefrontController extends Controller
 
     public function remove(Request $request): RedirectResponse
     {
-        $cart = session()->get(self::CART_KEY, []);
+        $cart = session()->get(Cart::KEY, []);
         unset($cart[(int) $request->input('product_id')]);
-        session()->put(self::CART_KEY, $cart);
+        session()->put(Cart::KEY, $cart);
 
         return back()->with('status', 'Item dihapus.');
     }
 
     public function clear(): RedirectResponse
     {
-        session()->forget(self::CART_KEY);
+        session()->forget(Cart::KEY);
 
         return back()->with('status', 'Keranjang dikosongkan.');
     }
 
     public function checkout(CheckoutRequest $request): RedirectResponse
     {
-        $items = $this->cartItems();
+        $cart = app(Cart::class);
+        $items = $cart->items();
 
         if ($items->isEmpty()) {
             return back()->with('status', 'Keranjang kosong.');
         }
 
-        $order = DB::transaction(function () use ($request, $items): Order {
-            $subtotal = $items->sum(fn ($item) => $item['subtotal']);
+        $order = DB::transaction(function () use ($request, $items, $cart): Order {
+            $quote = app(CheckoutQuote::class)->resolve(
+                $request->string('checkout_token')->toString(),
+                $request->string('courier')->toString(),
+                $request->integer('shipping_destination_id'),
+            );
+
+            if ($quote === null) {
+                throw ValidationException::withMessages(['courier' => 'Ongkos kirim kedaluwarsa atau tidak valid. Silakan hitung ulang.']);
+            }
+
+            $subtotal = $cart->subtotal($items);
+            $shippingCost = $quote['courier']['cost'];
 
             $order = Order::create([
                 'user_id' => $request->user()?->id,
                 'number' => $this->generateOrderNumber(),
                 'customer_name' => $request->string('customer_name')->toString(),
                 'email' => $request->string('email')->toString(),
-                'phone' => $request->input('phone'),
+                'phone' => $request->string('phone')->toString(),
                 'shipping_address' => $request->string('shipping_address')->toString(),
-                'shipping_city' => $request->string('shipping_city')->toString(),
-                'shipping_postal_code' => $request->string('shipping_postal_code')->toString(),
-                'courier' => $request->input('courier'),
-                'shipping_cost' => (int) $request->integer('shipping_cost'),
+                'shipping_city' => $quote['destination']['city_name'],
+                'shipping_postal_code' => $quote['destination']['zip_code'],
+                'courier' => $quote['courier']['code'],
+                'shipping_cost' => $shippingCost,
                 'subtotal' => $subtotal,
-                'total' => $subtotal + (int) $request->integer('shipping_cost'),
+                'total' => $subtotal + $shippingCost,
                 'status' => 'menunggu_pembayaran',
                 'notes' => $request->input('notes'),
             ]);
@@ -181,10 +207,10 @@ final class StorefrontController extends Controller
             return $order;
         });
 
-        session()->forget(self::CART_KEY);
+        session()->forget(Cart::KEY);
 
         return redirect()
-            ->route('storefront.order', ['number' => $order->number])
+            ->route('payment.pay', ['number' => $order->number])
             ->with('status', 'Pesanan dibuat.');
     }
 
@@ -198,7 +224,7 @@ final class StorefrontController extends Controller
         return view('storefront.order', [
             'order' => $order,
             'timeline' => $this->orderTimeline($order),
-            'cartCount' => $this->cartCount(),
+            'cartCount' => app(Cart::class)->count(),
         ]);
     }
 
@@ -246,46 +272,8 @@ final class StorefrontController extends Controller
 
         return view('storefront.order', [
             'order' => $order,
-            'cartCount' => $this->cartCount(),
+            'cartCount' => app(Cart::class)->count(),
         ]);
-    }
-
-    private function cartItems(): \Illuminate\Support\Collection
-    {
-        $cart = session()->get(self::CART_KEY, []);
-
-        if (! is_array($cart) || $cart === []) {
-            return collect();
-        }
-
-        $ids = array_map('intval', array_keys($cart));
-
-        return Product::query()
-            ->where('is_active', true)
-            ->whereIn('id', $ids)
-            ->get()
-            ->map(function (Product $product) use ($cart): array {
-                $id = (string) $product->id;
-                $quantity = (int) ($cart[$id]['quantity'] ?? 1);
-
-                return [
-                    'product' => $product,
-                    'quantity' => $quantity,
-                    'variant' => $cart[$id]['variant'] ?? null,
-                    'subtotal' => $product->price * $quantity,
-                ];
-            })
-            ->values();
-    }
-
-    private function cartSubtotal(): int
-    {
-        return $this->cartItems()->sum(fn (array $item): int => $item['subtotal']);
-    }
-
-    private function cartCount(): int
-    {
-        return $this->cartItems()->sum(fn (array $item): int => $item['quantity']);
     }
 
     private function generateOrderNumber(): string

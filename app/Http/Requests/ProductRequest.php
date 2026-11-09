@@ -28,6 +28,7 @@ final class ProductRequest extends FormRequest
             'price' => ['required', 'integer', 'min:0'],
             'compare_price' => ['nullable', 'integer', 'min:0', 'gte:price'],
             'stock' => ['required', 'integer', 'min:0'],
+            'weight_grams' => ['nullable', 'integer', 'min:1', 'max:70000'],
             'process' => ['required', 'string', Rule::in(['tulis_alus', 'cap_tembaga', 'pewarna_alami'])],
             'fabric' => ['nullable', 'string', 'max:255'],
             'is_featured' => ['boolean'],

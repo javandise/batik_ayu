@@ -13,6 +13,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +33,9 @@ Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.in
 Route::post('/checkout', [StorefrontController::class, 'checkout'])->name('checkout.store');
 Route::get('/pesanan/{number}', [StorefrontController::class, 'order'])->name('storefront.order');
 Route::post('/lacak-pesanan', [StorefrontController::class, 'track'])->name('storefront.track');
+Route::get('/pesanan/{number}/bayar', [PaymentController::class, 'pay'])->name('payment.pay');
+Route::get('/pembayaran/kembali', [PaymentController::class, 'return'])->name('payment.return');
+Route::post('/pembayaran/callback', [PaymentController::class, 'callback'])->name('payment.callback');
 
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
 Route::post('/wishlist/{product}', [WishlistController::class, 'store'])->name('wishlist.store');
